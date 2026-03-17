@@ -1,24 +1,43 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <!-- Build -->
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-	  
-	<!-- NuGet package metadata -->
+    <Deterministic>true</Deterministic>
+
+    <!-- XML docs → IntelliSense for consumers -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- NuGet metadata -->
     <PackageId>Exytab.CustomsLens</PackageId>
     <Version>0.1.0</Version>
     <Authors>exytab</Authors>
-    <Description>Offline library to determine if a shipment requires customs clearance — including intra-country cases like US→Guam, GB→Northern Ireland, Spain→Canary Islands. Zero dependencies, no API calls.</Description>
+    <Description>Offline .NET library to determine if a shipment requires customs clearance — including intra-country cases like US→Guam, GB→Northern Ireland, Spain→Canary Islands. Zero dependencies.</Description>
     <PackageTags>customs;shipping;territory;intra-country;iso3166;trade;clearance</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/exytab/CustomsLens</PackageProjectUrl>
     <RepositoryUrl>https://github.com/exytab/CustomsLens</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+
+    <!-- Symbols (.snupkg) → F12 debugging for consumers -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+    <!-- SourceLink → symbol click navigates to real GitHub source -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- Unconditional: no CI env, publishing from local machine -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- PrivateAssets=All → not a transitive dependency for consumers -->
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
 </Project>
