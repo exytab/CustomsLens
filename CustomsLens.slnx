@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CustomsLens/CustomsLens.csproj" Id="f18f123b-7f42-4b4d-a51f-3a097804fc3e" />
+  <Project Path="CustomsLensTests/CustomsLensTests.csproj" Id="69abb7bf-b16a-4e45-a7b2-e9b67e53977e" />
+</Solution>
